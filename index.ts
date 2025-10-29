@@ -1,5 +1,5 @@
 import "@bsky.app/alf";
-import { themes, type Theme } from "@bsky.app/alf";
+import { themes, type Theme, type ThemeName } from "@bsky.app/alf";
 import * as u from "./utils";
 
 const dumpPalette = (theme: Theme) => {
@@ -40,7 +40,17 @@ switch (cmd) {
 	}
 	// diff [theme]
 	case "diff": {
-		// todo
+		u.assertIsThemeArg(args[0]);
+
+		let differences: Map<ThemeName, string[]> = new Map();
+		let newThemes = u.getThemes(
+			themes,
+			args[0] ? (args[0] as keyof typeof themes) : undefined,
+		);
+		let prevThemes = u.getThemes(
+			
+		)
+
 		break;
 	}
 	default: {
