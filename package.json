@@ -1,0 +1,11 @@
+{
+	"name": "alfdump",
+	"version": "1.0.0",
+	"description": "dumps alf colors for social-app",
+	"main": "index.ts",
+	"author": "rooot",
+	"license": "WTFPL",
+	"dependencies": {
+		"@bsky.app/alf": "^0.1.5"
+	}
+}
