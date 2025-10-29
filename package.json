@@ -6,6 +6,7 @@
 	"author": "rooot",
 	"license": "WTFPL",
 	"dependencies": {
-		"@bsky.app/alf": "^0.1.5"
+		"@bsky.app/alf": "^0.1.5",
+		"alf-older": "npm:@bsky.app/alf@0.1.0"
 	}
 }

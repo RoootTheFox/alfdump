@@ -1,5 +1,7 @@
 import "@bsky.app/alf";
 import { themes, type Theme, type ThemeName } from "@bsky.app/alf";
+import { Palette, themes as themesOld } from "alf-older";
+
 import * as u from "./utils";
 
 const dumpPalette = (theme: Theme) => {
@@ -42,14 +44,35 @@ switch (cmd) {
 	case "diff": {
 		u.assertIsThemeArg(args[0]);
 
-		let differences: Map<ThemeName, string[]> = new Map();
-		let newThemes = u.getThemes(
-			themes,
+		u.getThemes(
+			themesOld,
 			args[0] ? (args[0] as keyof typeof themes) : undefined,
-		);
-		let prevThemes = u.getThemes(
-			
-		)
+		).forEach((t) => {
+			let themeName = t.name as ThemeName;
+			console.log(`diffing theme ${themeName}`);
+
+			let longestName = Math.max(
+				...Object.keys(t.palette).map((n) => n.length),
+			);
+
+			let newTheme = themes[themeName];
+			for (const [n, c] of Object.entries(t.palette)) {
+				if (!newTheme.palette.hasOwnProperty(n)) {
+					console.log(`[${themeName}] color ${n} REMOVED`);
+					continue;
+				}
+				// both colors exist!! yippie !!
+				let oldColor = t.palette[n as keyof Palette];
+				let newColor = newTheme.palette[n as keyof Palette];
+				if (oldColor != newColor) {
+					let or = u.hex2rgb(oldColor);
+					let nr = u.hex2rgb(newColor);
+					console.log(
+						`DIFF! ${n}: ${" ".repeat(longestName - n.length)} ${u.color2ansi(or.r, or.g, or.b)}${oldColor}${u.ansiReset} -> ${u.color2ansi(nr.r, nr.g, nr.b)}${newColor}${u.ansiReset} || rgb(${or.r}, ${or.g}, ${or.b}) -> rgb(${nr.r}, ${nr.g}, ${nr.b}) [${themeName}]`,
+					);
+				}
+			}
+		});
 
 		break;
 	}
