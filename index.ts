@@ -30,26 +30,17 @@ if (!cmd) {
 switch (cmd) {
 	// dump [theme]
 	case "dump": {
-		if (args[0]) {
-			if (!(args[0] in themes)) {
-				console.error("unknown theme!!!");
-				process.exit(1);
-			}
-
-			const theme = themes[args[0] as keyof typeof themes];
-			dumpPalette(theme);
-		} else {
-			// gotta ~~catch~~ dump em all
-			for (const t of Object.values(themes)) {
-				dumpPalette(t);
-			}
-		}
+		u.assertIsThemeArg(args[0]);
+		u.getThemes(
+			themes,
+			args[0] ? (args[0] as keyof typeof themes) : undefined,
+		).forEach((t) => dumpPalette(t));
 
 		break;
 	}
 	// diff [theme]
 	case "diff": {
-        // todo
+		// todo
 		break;
 	}
 	default: {
