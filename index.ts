@@ -56,19 +56,18 @@ switch (cmd) {
 			);
 
 			let newTheme = themes[themeName];
-			for (const [n, c] of Object.entries(t.palette)) {
-				if (!newTheme.palette.hasOwnProperty(n)) {
-					console.log(`[${themeName}] color ${n} REMOVED`);
+			for (const [oldName, oldColor] of Object.entries(t.palette)) {
+				if (!newTheme.palette.hasOwnProperty(oldName)) {
+					console.log(`[${themeName}] color ${oldName} REMOVED`);
 					continue;
 				}
 				// both colors exist!! yippie !!
-				let oldColor = t.palette[n as keyof Palette];
-				let newColor = newTheme.palette[n as keyof Palette];
+				let newColor = newTheme.palette[oldName as keyof Palette];
 				if (oldColor != newColor) {
 					let oc = u.color2print(oldColor);
 					let nc = u.color2print(newColor);
 					console.log(
-						`DIFF! ${n}: ${" ".repeat(longestName - n.length)} ${oc.hexColored} -> ${nc.hexColored} || ${oc.rgbColored}\t-> ${nc.rgbColored} [${themeName}]`,
+						`DIFF! ${oldName}: ${" ".repeat(longestName - oldName.length)} ${oc.hexColored} -> ${nc.hexColored} || ${oc.rgbColored}\t-> ${nc.rgbColored} [${themeName}]`,
 					);
 				}
 			}
