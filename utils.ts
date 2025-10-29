@@ -24,7 +24,7 @@ export const color2print = (col: string) => {
 		hexColored: `${color2ansi(r, g, b)}${col}${ansiReset}`,
 		rgb: rgb,
 		rgbColored: `${color2ansi(r, g, b)}${rgb}${ansiReset}`,
-        ansi: `${color2ansi(r, g, b)}`,
+		ansi: `${color2ansi(r, g, b)}`,
 	};
 };
 
