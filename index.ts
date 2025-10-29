@@ -11,10 +11,10 @@ const dumpPalette = (theme: Theme) => {
 	);
 
 	for (const [name, col] of Object.entries(theme.palette)) {
-		const { r, g, b } = u.hex2rgb(col);
+		const cp = u.color2print(col);
 		// this format string is gay
 		console.log(
-			`[${theme.name}] ${u.color2ansi(r, g, b)}${name}: ${" ".repeat(longestName - name.length)}${u.ansiReset} => ${col} -> rgb(${r}, ${g}, ${b})`,
+			`[${theme.name}] ${cp.ansi}${name}: ${" ".repeat(longestName - name.length)}${u.ansiReset} => ${col} <=> ${cp.rgb}`,
 		);
 	}
 };
