@@ -21,8 +21,6 @@ const dumpPalette = (theme: Theme) => {
 
 let [cmd, ...args] = process.argv.slice(2);
 
-console.log(`cmd: ${cmd} args`, args);
-
 if (!cmd) {
 	console.error("specify a command!");
 	process.exit(1);
@@ -49,7 +47,6 @@ switch (cmd) {
 			args[0] ? (args[0] as keyof typeof themes) : undefined,
 		).forEach((t) => {
 			let themeName = t.name as ThemeName;
-			console.log(`diffing theme ${themeName}`);
 
 			let longestName = Math.max(
 				...Object.keys(t.palette).map((n) => n.length),
