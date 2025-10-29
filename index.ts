@@ -65,10 +65,10 @@ switch (cmd) {
 				let oldColor = t.palette[n as keyof Palette];
 				let newColor = newTheme.palette[n as keyof Palette];
 				if (oldColor != newColor) {
-					let or = u.hex2rgb(oldColor);
-					let nr = u.hex2rgb(newColor);
+					let oc = u.color2print(oldColor);
+					let nc = u.color2print(newColor);
 					console.log(
-						`DIFF! ${n}: ${" ".repeat(longestName - n.length)} ${u.color2ansi(or.r, or.g, or.b)}${oldColor}${u.ansiReset} -> ${u.color2ansi(nr.r, nr.g, nr.b)}${newColor}${u.ansiReset} || rgb(${or.r}, ${or.g}, ${or.b}) -> rgb(${nr.r}, ${nr.g}, ${nr.b}) [${themeName}]`,
+						`DIFF! ${n}: ${" ".repeat(longestName - n.length)} ${oc.hexColored} -> ${nc.hexColored} || ${oc.rgbColored}\t-> ${nc.rgbColored} [${themeName}]`,
 					);
 				}
 			}

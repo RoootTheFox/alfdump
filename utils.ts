@@ -15,6 +15,18 @@ export const color2ansi = (r: number, g: number, b: number, bg = true) => {
 };
 export const ansiReset = `\x1b[1;39;49m`;
 
+export const color2print = (col: string) => {
+	const { r, g, b } = hex2rgb(col);
+
+	const rgb = `rgb(${r}, ${g}, ${b})`;
+	return {
+		hex: col,
+		hexColored: `${color2ansi(r, g, b)}${col}${ansiReset}`,
+		rgb: rgb,
+		rgbColored: `${color2ansi(r, g, b)}${rgb}${ansiReset}`,
+	};
+};
+
 // i dont think this is the idiomatic "ts-way" to do this but idc
 export const assertIsThemeArg = (theme?: string) => {
 	if (!isThemeArg(theme)) {
